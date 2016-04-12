@@ -20,6 +20,11 @@ All objects representing the application state are persisted in a retained State
 
 All data retrieval operations are perfomed by objects created in the ˋonResume()ˋ method of the Main activity. These operations are deactivated in the ˋonPause()ˋ method.
 
+ˋˋˋ
+test code
+ˋˋˋ
+
+
 # Background service operation
 
 The app service is only started for enabled background operation when the app is not running. This includes starting the service at boot time. 
