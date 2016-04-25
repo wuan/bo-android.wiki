@@ -1,0 +1,1 @@
+DataHandler should only be responsible for downloading and caching lightning maps
