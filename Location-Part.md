@@ -16,6 +16,13 @@ we send out and store NULL as Location to invalidate all existing locations.
 
 
 # Interface
+    interface LocationHandler {
+        requestLPAvailabilityUpdates((LPAvaiableEvent) -> Unit)
+        removeLPAvailabilityUpdates((LPAvaiableEvent) -> Unit)
+
+        requestLocationUpdates((LocationEvent) -> Unit)
+        removeLocationUpdates((LocationEvent) -> Unit)
+    }
 
     sealed class LPAvailableEvent {
         class LPAvailable(val string: Provider)
