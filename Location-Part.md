@@ -2,7 +2,7 @@
 
 The LocationHandler is responsible for providing informations about the location status.
 
-We should be listening for Location-Updates when one of the two prerequisites are fulfilled.
+We should be listening for Location-Updates when at least one of the two prerequisites are fulfilled.
 
 1. Warnings are enabled
 2. The Map is shown and the user wants to see his own location
