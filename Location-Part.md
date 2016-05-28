@@ -2,6 +2,8 @@
 
 The LocationHandler is responsible for providing informations about the location status.
 
+
+
 #Observables
 
 LocationHandler provides 2 Observables:
@@ -31,10 +33,10 @@ we send out and store NULL as Location to invalidate all existing locations.
 
     class LocationProviderRunningEvent(provider: String): LPAvailableEvent(provider)
 
-    class LocationProviderStoppedEvent(provider: String, val reason: LocationproviderStoppedReason): LPAvailableEvent(provider)
+    class LocationProviderStoppedEvent(provider: String, val reason: LocationproviderStoppedReason): LocationProviderAvailableEvent(provider)
 
     enum class LocationProviderStoppedReason {
-        LPDisabled,
+        LocationProviderDisabled,
         MissingPermission,
         Stopped
         Error
