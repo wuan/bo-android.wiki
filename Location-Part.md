@@ -2,13 +2,13 @@
 
 The LocationHandler is responsible for providing informations about the location status.
 
-##Observables
+#Observables
 
-LocationHandler provides 2 Observable.
+LocationHandler provides 2 Observables:
 
-1. Observable returns current status if LocationProvider is running.
-If everything is running, it returns LPAvailableEvent.
-When something is not working as expected, an LPNotAvailableEvent ist sent containing the reason.
+1. Observable returns current status whether the LocationProvider in use is running.
+If it is running, it returns LPAvailableEvent.
+When the LocationProvider is not running, a LPNotAvailableEvent is sent containing the reason.
 
 2. Observable returns the current Location of the User.
 When the LocationProvider is stopped or the Provider is changed,
@@ -17,23 +17,25 @@ we send out and store NULL as Location to invalidate all existing locations.
 
 # Interface
     interface LocationHandler {
-        requestLPAvailabilityUpdates((LPAvailabilityEvent) -> Unit)
-        removeLPAvailabilityUpdates((LPAvailabilityEvent) -> Unit)
+        requestLPAvailabilityUpdates((LPAvailableEvent) -> Unit)
+        removeLPAvailabilityUpdates((LPAvailableEvent) -> Unit)
 
         requestLocationUpdates((LocationEvent) -> Unit)
         removeLocationUpdates((LocationEvent) -> Unit)
+
+        start()
+        stop()
     }
 
-    sealed class LPAvailabilityEvent {
-        class LPAvailableEvent(val string: Provider)
+    class LPAvailableEvent(val provider: String)
 
-        class LPNotAvailableEvent(val string: Provider, val reason: LPNotAvailableReason)
-    }
+    class LPAvailableEvent(provider: String): LPAvailableEvent(provider)
 
-    class enum LPNotAvailableReason {
+    class LPNotAvailableEvent(provider: String, val reason: LPNotAvailableReason): LPAvailableEvent(provider)
+
+    enum class LPNotAvailableReason {
         LPDisabled,
         MissingPermission,
-        NotStarted,
         Stopped
         Error
     }
