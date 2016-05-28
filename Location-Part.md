@@ -27,13 +27,13 @@ we send out and store NULL as Location to invalidate all existing locations.
         stop()
     }
 
-    class LPAvailableEvent(val provider: String)
+    class LocationProviderAvailableEvent(val provider: String)
 
-    class LPAvailableEvent(provider: String): LPAvailableEvent(provider)
+    class LocationProviderRunningEvent(provider: String): LPAvailableEvent(provider)
 
-    class LPNotAvailableEvent(provider: String, val reason: LPNotAvailableReason): LPAvailableEvent(provider)
+    class LocationProviderStoppedEvent(provider: String, val reason: LocationproviderStoppedReason): LPAvailableEvent(provider)
 
-    enum class LPNotAvailableReason {
+    enum class LocationProviderStoppedReason {
         LPDisabled,
         MissingPermission,
         Stopped
