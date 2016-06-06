@@ -20,6 +20,9 @@ At least the following Properties are set:
 
 #Observables
 
+When a client registers for updates from any of the 2 Observables,
+it receives the last known status.
+
 LocationHandler provides 2 Observables:
 
 1. Observable returns current status whether the LocationProvider in use is running.
