@@ -9,6 +9,13 @@ We should be listening for Location-Updates when at least one of the two prerequ
     - The user wants to see his own location
     - The Radar-View is displayed
 
+Locations are instances of android.location.Location.
+
+At least the following Properties are set:
+- Provider
+- Longitude
+- Latitude
+- Time
 
 
 #Observables
@@ -52,5 +59,7 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
         //If Warnings are disabled, Main-Activity is not shown, own location and Radar-View are not shown
         Stopped
+
+        //Exception occured
         Error
     }
