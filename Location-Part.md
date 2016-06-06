@@ -19,9 +19,10 @@ LocationHandler provides 2 Observables:
 If it is running, it returns LocationProviderRunningEvent.
 When the LocationProvider is not running, a LocationProviderStoppedEvent is sent containing the reason.
 
-2. Observable returns the current Location of the User.
+2. Observable sends out and stores the current Location of the User when we receive a Location from Android.
 When the LocationProvider is stopped or the Provider is changed,
-we send out and store NULL as Location to invalidate all existing locations.
+we send out NULL as Location to invalidate all existing locations.
+Furthermore we store NULL to tell new clients that there is currently no Location available.
 
 
 # Interface
