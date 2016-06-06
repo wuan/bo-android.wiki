@@ -37,15 +37,15 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
 # Interface
     interface LocationHandler {
-        requestLPAvailabilityUpdates((LPAvailableEvent) -> Unit)
-        removeLPAvailabilityUpdates((LPAvailableEvent) -> Unit)
+        requestLPAvailabilityUpdates((LocationProviderAvailableEvent) -> Unit)
+        removeLPAvailabilityUpdates((LocationProviderAvailableEvent) -> Unit)
 
         requestLocationUpdates((LocationEvent) -> Unit)
         removeLocationUpdates((LocationEvent) -> Unit)
-
-        start()
-        stop()
     }
+
+    //Creates a LocationHandler
+    fun createLocationHandler(context: Context): LocationHandler
 
     class LocationProviderAvailableEvent(val provider: String)
 
