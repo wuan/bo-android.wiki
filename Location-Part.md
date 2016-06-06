@@ -16,8 +16,8 @@ We should be listening for Location-Updates when at least one of the two prerequ
 LocationHandler provides 2 Observables:
 
 1. Observable returns current status whether the LocationProvider in use is running.
-If it is running, it returns LPAvailableEvent.
-When the LocationProvider is not running, a LPNotAvailableEvent is sent containing the reason.
+If it is running, it returns LocationProviderRunningEvent.
+When the LocationProvider is not running, a LocationProviderStoppedEvent is sent containing the reason.
 
 2. Observable returns the current Location of the User.
 When the LocationProvider is stopped or the Provider is changed,
