@@ -44,8 +44,13 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
     class LocationProviderStoppedEvent(provider: String, val reason: LocationproviderStoppedReason): LocationProviderAvailableEvent(provider)
 
     enum class LocationProviderStoppedReason {
+        //User disabled the Location Provider (GPS or Network Provider)
         LocationProviderDisabled,
+
+        //Currently we don't have the permission to request updates from the current LocationProvider
         MissingPermission,
+
+        //If Warnings are disabled, Main-Activity is not shown, own location and Radar-View are not shown
         Stopped
         Error
     }
