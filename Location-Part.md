@@ -59,7 +59,7 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
         //User disabled the Location Provider (GPS or Network Provider)
         LocationProviderDisabled,
 
-        //Currently we don't have the permission to request updates from the current LocationProvider
+        //We do not have the permission to request updates from the selected LocationProvider
         MissingPermission,
 
         //If Warnings are disabled, Main-Activity is not shown, own location and Radar-View are not shown
