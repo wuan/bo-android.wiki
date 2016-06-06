@@ -5,7 +5,9 @@ The LocationHandler is responsible for providing informations about the location
 We should be listening for Location-Updates when at least one of the two prerequisites are fulfilled.
 
 1. Warnings are enabled
-2. The Map is shown and the user wants to see his own location
+2. The Map is shown and
+2.1 The user wants to see his own location
+2.2 The Radar-View is displayed
 
 
 
