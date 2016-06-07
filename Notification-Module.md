@@ -8,7 +8,8 @@ and alert the User by playing a sound or vibrating.
     interface NotificationHandler {
         fun displayToast(val message: String, val length: Int)
 
-        fun showLightningNotification(val time: Date, val lightningDistanceList: List<LightningDistance>,
+        fun showLightningNotification(val time: Date, 
+                                      val lightningDistanceList: List<LightningDistance>,
                                       val title: String)
 
         fun closeLightningNotification()
