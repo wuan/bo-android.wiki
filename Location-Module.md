@@ -1,6 +1,6 @@
-# Behaviour
-
 The LocationHandler is responsible for providing informations about the location status.
+
+# Behaviour
 
 We should be listening for Location-Updates when at least one of the two prerequisites are fulfilled.
 
