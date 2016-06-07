@@ -1,4 +1,4 @@
-The LocationHandler is responsible for providing informations about the location status.
+# The LocationHandler is responsible for providing informations about the location status.
 
 # Behaviour
 
@@ -47,7 +47,7 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
     }
 
     //Creates a LocationHandler
-    fun createLocationHandler(context: Context): LocationHandler
+    fun createLocationHandler(context: Context, backgroundHandler: BackgroundHandler): LocationHandler
 
     class LocationProviderAvailableEvent(val provider: String)
 
