@@ -1,4 +1,4 @@
-# The LocationHandler is responsible for providing informations about the location status.
+The LocationHandler is responsible for providing informations about the location status.
 
 # Behaviour
 
