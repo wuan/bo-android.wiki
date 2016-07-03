@@ -1,7 +1,10 @@
 The Notfication Module is responsible for displaying Toasts, Notifications
-and alerting the user by playing a sound or vibrating.
+and alerting the user by playing a sound and/or vibrating.
 
 # Behaviour
+
+LightningNotifications should only be shown, when the app is in background.
+There is no need to display these Notifications when the app is in foreground.
 
 # Interface
 
