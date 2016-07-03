@@ -9,8 +9,6 @@ We should be listening for Location-Updates when at least one of the two prerequ
     - The user wants to see his own location and/or
     - The Radar-View is displayed
 
-Listening can be started/stopped with the appropriate methods of the interface.
-
 ## Locations
 
 Locations are instances of android.location.Location.
@@ -46,10 +44,6 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
         requestLocationUpdates((LocationEvent) -> Unit)
         removeLocationUpdates((LocationEvent) -> Unit)
-
-        //Other parts of the app should tell the Locationhandler to start/stop listening
-        start()
-        stop()
 
         //Get the name of the current LocationProvider
         getCurrentLocationProvider(): String
