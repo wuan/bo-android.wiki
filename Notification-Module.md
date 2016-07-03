@@ -18,7 +18,7 @@ and alerting the user by playing a sound or vibrating.
         //Used to display notifications such as "Disabled LocationProvider while app is in background"
         fun showNotification(title: String, message: String, action: () -> Unit)
 
-        //Needs to be called, when the user should be alerted with sound and/or vibration
+        //Should be called, when the user is going to be alerted with sound and/or vibration
         fun signal()
     }
 
