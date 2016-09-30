@@ -38,46 +38,47 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
 
 # Interface
-    interface LocationHandler {
-        requestLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
-        removeLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
-
-        requestLocationUpdates((LocationEvent) -> Unit)
-        removeLocationUpdates((LocationEvent) -> Unit)
-
-        //Get the name of the current LocationProvider
-        getCurrentLocationProvider(): String
-
-        //Call this method to start listening for location-updates
-        startLocationUpdates() 
-
-        //Call this method to stop listening for location-updates
-        stopLocationUpdates()
-    }
-
-    interface LocationAvailabilityEvent {
-        val provider: String
-    }
-
-    class LocationAvailableEvent(override val provider: String)
-
-    class LocationNotAvailableEvent(override val provider: String, val reason: LocationNotAvailableReason): LocationAvailabilityEvent
-
-    enum class LocationNotAvailableReason {
-        //User disabled the Location Provider (GPS or Network Provider)
-        LocationProviderDisabled,
-
-        //We do not have the permission to request updates from the selected LocationProvider
-        MissingPermission,
-
-        //If Warnings are disabled, Main-Activity is not shown, own location and Radar-View are not shown
-        Stopped
-
-        //Exception occured
-        Error
-    }
-
 
 ```kotlin
-val test: Int
+interface LocationHandler {
+    requestLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
+    removeLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
+
+    requestLocationUpdates((LocationEvent) -> Unit)
+    removeLocationUpdates((LocationEvent) -> Unit)
+
+    //Get the name of the current LocationProvider
+    val currentLocationProvider: String
+
+    //Returns a Boolean, whether we are currently listening for location updates
+    val isRunning: Boolean
+
+    //Call this method to start listening for location-updates
+    startLocationUpdates() 
+
+    //Call this method to stop listening for location-updates
+    stopLocationUpdates()
+}
+
+interface LocationAvailabilityEvent {
+    val provider: String
+}
+
+class LocationAvailableEvent(override val provider: String)
+
+class LocationNotAvailableEvent(override val provider: String, val reason: LocationNotAvailableReason): LocationAvailabilityEvent
+
+enum class LocationNotAvailableReason {
+    //User disabled the Location Provider (GPS or Network Provider)
+    LocationProviderDisabled,
+
+    //We do not have the permission to request updates from the selected LocationProvider
+    MissingPermission,
+
+    //If Warnings are disabled, Main-Activity is not shown, own location and Radar-View are not shown
+    Stopped
+
+    //Exception occured
+    Error
+}
 ```
