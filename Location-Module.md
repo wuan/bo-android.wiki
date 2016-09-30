@@ -39,8 +39,8 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
 # Interface
     interface LocationHandler {
-        requestLPAvailabilityUpdates((LocationProviderAvailableEvent) -> Unit)
-        removeLPAvailabilityUpdates((LocationProviderAvailableEvent) -> Unit)
+        requestLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
+        removeLPAvailabilityUpdates((LocationAvailabilityEvent) -> Unit)
 
         requestLocationUpdates((LocationEvent) -> Unit)
         removeLocationUpdates((LocationEvent) -> Unit)
@@ -55,13 +55,15 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
         stopLocationUpdates()
     }
 
-    class LocationProviderAvailableEvent(val provider: String)
+    interface LocationAvailabilityEvent {
+        val provider: String
+    }
 
-    class LocationProviderRunningEvent(provider: String): LPAvailableEvent(provider)
+    class LocationAvailableEvent(override val provider: String)
 
-    class LocationProviderStoppedEvent(provider: String, val reason: LocationproviderStoppedReason): LocationProviderAvailableEvent(provider)
+    class LocationNotAvailableEvent(override val provider: String, val reason: LocationNotAvailableReason): LocationAvailabilityEvent
 
-    enum class LocationProviderStoppedReason {
+    enum class LocationNotAvailableReason {
         //User disabled the Location Provider (GPS or Network Provider)
         LocationProviderDisabled,
 
