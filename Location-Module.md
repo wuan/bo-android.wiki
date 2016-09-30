@@ -47,10 +47,13 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
 
         //Get the name of the current LocationProvider
         getCurrentLocationProvider(): String
-    }
 
-    //Creates a LocationHandler
-    fun createLocationHandler(context: Context, backgroundHandler: BackgroundHandler): LocationHandler
+        //Call this method to start listening for location-updates
+        startLocationUpdates() 
+
+        //Call this method to stop listening for location-updates
+        stopLocationUpdates()
+    }
 
     class LocationProviderAvailableEvent(val provider: String)
 
