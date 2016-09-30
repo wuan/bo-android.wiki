@@ -76,3 +76,8 @@ Furthermore we store NULL to tell new clients that there is currently no Locatio
         //Exception occured
         Error
     }
+
+
+```kotlin
+val test: Int
+```
