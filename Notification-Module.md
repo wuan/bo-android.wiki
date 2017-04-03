@@ -1,6 +1,12 @@
 The Notfication Module is responsible for displaying Toasts, Notifications
 and alerting the user by playing a sound and/or vibrating.
 
+Three UserNotifications are provided:
+- UserNotification.Lightning contains Date+Time when it happened, how far away the lightning strikes are depending on the direction and an optional action to be invoked when the user clicks on the notification
+- UserNotification.Toast displays the provided message as a Toast with the specified duration
+- UserNotification.Message displays a default notification with an optional action.
+    This can be used to tell the User that he has disabled GPS and still our app is trying to receive Location with GPS
+
 # Behaviour
 
 LightningNotifications should only be shown, when the app is in background.
@@ -9,22 +15,20 @@ There is no need to display these Notifications when the app is in foreground.
 # Interface
 
     interface NotificationHandler {
-        fun displayToast(val message: String, val length: Int)
-
-        fun showLightningNotification(time: Date, 
-                                      lightningDistanceList: List<LightningDistance>,
-                                      title: String,
-                                      action: () -> Unit)
-
         fun clearAllLightningNotifications()
 
-        //Used to display notifications such as "Disabled LocationProvider while app is in background"
-        fun showNotification(title: String, message: String, action: () -> Unit)
-
-        //Should be called, when the user is going to be alerted with sound and/or vibration
-        fun signal()
+        //Display a Notification to the User
+        fun showNotification(notification: UserNotification)
     }
 
-    fun createNotificationHandler(context: Context): NotificationHandler
+    fun createNotificationHandler(context: Context): NotificationHandle
+
+    sealed class UserNotification {
+        class Lightning(val time: Date, val distanceList: List<LightningDistance>, val action: () -> Unit) : UserNotification()
+
+        class Toast(val: message: String, val duration: Int) : UserNotification()
+
+        class Message(val title: String, val message: String, val action: () -> Unit) : UserNotification()
+    }
 
     data class LightningDistance(val direction: String, val distance: Int)
