@@ -5,7 +5,7 @@ Three UserNotifications are provided:
 - UserNotification.Lightning contains Date+Time when it happened, how far away the lightning strikes are depending on the direction and an optional action to be invoked when the user clicks on the notification
 - UserNotification.Toast displays the provided message as a Toast with the specified duration
 - UserNotification.Message displays a default notification with an optional action.
-    This can be used to tell the User that he has disabled GPS and still our app is trying to receive Location with GPS
+    This can be used to tell the User that he has disabled GPS and our app is still trying to receive Location with GPS
 
 # Behaviour
 
