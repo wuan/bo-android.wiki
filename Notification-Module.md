@@ -1,4 +1,4 @@
-The Notfication Module is responsible for displaying Toasts, Notifications
+The Notification Module is responsible for displaying Toasts, Notifications
 and alerting the user by playing a sound and/or vibrating.
 
 Three UserNotifications are provided:
