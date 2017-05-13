@@ -15,20 +15,13 @@ There is no need to display these Notifications when the app is in foreground.
 # Interface
 
     interface NotificationHandler {
-        fun clearAllLightningNotifications()
+        fun removeLightningNotifications()
 
-        //Display a Notification to the User
-        fun showNotification(notification: UserNotification)
-    }
+        fun showLightningNotification(time: Date, distanceList: List<LightningDistance>, action: () -> Unit)
 
-    fun createNotificationHandler(context: Context): NotificationHandle
+        fun showNotification(title: String, message: String, action: () -> Unit)
 
-    sealed class UserNotification {
-        class Lightning(val time: Date, val distanceList: List<LightningDistance>, val action: () -> Unit) : UserNotification()
-
-        class Toast(val: message: String, val duration: Int) : UserNotification()
-
-        class Message(val title: String, val message: String, val action: () -> Unit) : UserNotification()
+        fun displayToast(message: String, duration: Int)
     }
 
     data class LightningDistance(val direction: String, val distance: Int)
